@@ -23,13 +23,13 @@ Use a compatible API, SFTP daemon, agent and remote gateway. A server appears wh
 - A cached listing can supply metadata for five seconds. A separate `stat` or `lstat` still checks permission against the live server UID. When the names or server IDs change during a directory refresh, reopen the folder.
 - Access is checked again within five seconds during a transfer. After two seconds idle, the daemon checks before returning buffered bytes. A new range request performs its own check.
 
-See the [beta SFTP guide](https://github.com/GameplanePanel/Gameplane/blob/3baf8c0ab0359dc635227583cd87623fbdcb67f9/docs/sftp.md#permissions) for individual path requirements.
+See the [beta SFTP guide](https://github.com/GameplanePanel/Gameplane/blob/a128abe1ad7a5b767ba89502dda79c780064db2d/docs/sftp.md#permissions) for individual path requirements.
 
 ### Local service token in the v0.7 beta
 
 For GitOps or offline renders, set `sftp.serviceTokenSecret` to the name of a Secret in the release namespace. Have your secret manager provide its `token` key before the API or SFTP pods start. Keep `sftp.apiURL` empty on the local cluster. If the Secret already uses the reserved name `gameplane-sftp-service-token`, leave `sftp.serviceTokenSecret` empty and set `sftp.useExistingLocalServiceToken=true` instead. Keep the value of the token outside Git and Helm values. With neither option set, Helm generates the token and an offline render can change it every time.
 
-Check the Secret before upgrading. Earlier builds could discard a revocation after 30 days. Rotate any token you cannot verify. In the beta a revoked token stays revoked after a restart. Keep the current Secret on rollback or generate a fresh one. See [how to generate and rotate the token](https://github.com/GameplanePanel/Gameplane/blob/3baf8c0ab0359dc635227583cd87623fbdcb67f9/docs/sftp.md#local-service-token).
+Check the Secret before upgrading. Earlier builds could discard a revocation after 30 days. Rotate any token you cannot verify. In the beta a revoked token stays revoked after a restart. Keep the current Secret on rollback or generate a fresh one. See [how to generate and rotate the token](https://github.com/GameplanePanel/Gameplane/blob/a128abe1ad7a5b767ba89502dda79c780064db2d/docs/sftp.md#local-service-token).
 
 ## Turn it on
 

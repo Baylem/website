@@ -205,7 +205,7 @@ To let a dashboard user see a remote cluster's inventory, create a role containi
 
 The gateway Service is **ClusterIP on TCP 8443**. Provide private routing or a private TLS-passthrough relay to reach it; the chart creates no public ingress, NodePort or LoadBalancer. TLS must reach the gateway unchanged, because the gateway verifies the central client's certificate itself.
 
-The chart always installs a gateway NetworkPolicy. In the **v0.7 beta**, check these flows against the [chart's namespace and pod selectors](https://github.com/GameplanePanel/Gameplane/blob/3baf8c0ab0359dc635227583cd87623fbdcb67f9/docs/gateway-install.md#private-networking).
+The chart always installs a gateway NetworkPolicy. In the **v0.7 beta**, check these flows against the [chart's namespace and pod selectors](https://github.com/GameplanePanel/Gameplane/blob/a128abe1ad7a5b767ba89502dda79c780064db2d/docs/gateway-install.md#private-networking).
 
 - Incoming TCP 8443 from the configured `peerCIDRs` or `peerSelectors`.
 - DNS on TCP and UDP 53 to the configured DNS pods, or to exact `dnsCIDRs` for NodeLocal DNS.

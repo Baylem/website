@@ -16,7 +16,7 @@ import DocsQuickReference from "../../components/docs/DocsQuickReference.astro";
 
 ## Per-server access in the v0.7 beta
 
-The beta replaces the collaborator list with server roles and individual permissions. For v0.6.x installations, use the [collaborator instructions below](#owner-and-collaborator-access). Before moving to the beta, follow the [fenced upgrade procedure](https://github.com/GameplanePanel/Gameplane/blob/3baf8c0ab0359dc635227583cd87623fbdcb67f9/docs/upgrades/per-server-access.md). The cutover removes previous collaborator and supplemental grants, including those on offline clusters.
+The beta replaces the collaborator list with server roles and individual permissions. For v0.6.x installations, use the [collaborator instructions below](#owner-and-collaborator-access). Before moving to the beta, follow the [fenced upgrade procedure](https://github.com/GameplanePanel/Gameplane/blob/a128abe1ad7a5b767ba89502dda79c780064db2d/docs/upgrades/per-server-access.md). The cutover removes previous collaborator and supplemental grants, including those on offline clusters.
 
 ### Give someone access to one server
 
@@ -37,13 +37,15 @@ Each shipped role includes the preceding role's actions. The counts below descri
 | Operator | 17 | File operations on reviewed paths and editing the server description |
 | Administrator | 91 | The rest of the server catalog, including member management, SFTP and restore actions, subject to each action's prerequisites |
 
-Only a primary panel administrator can change the shared definitions. Editing a role affects people who already hold it. Retiring a custom role prevents new assignments and preserves existing ones. Check the [action and selector catalog](https://github.com/GameplanePanel/Gameplane/blob/3baf8c0ab0359dc635227583cd87623fbdcb67f9/specs/039-per-server-access/contracts/permission-catalog.md#default-base-server-roles) before granting console input or access to write files.
+Only a primary panel administrator can change the shared definitions. Editing a role affects people who already hold it. Retiring a custom role prevents new assignments and preserves existing ones. Check the [action and selector catalog](https://github.com/GameplanePanel/Gameplane/blob/a128abe1ad7a5b767ba89502dda79c780064db2d/specs/039-per-server-access/contracts/permission-catalog.md#default-base-server-roles) before granting console input or access to write files.
 
 ### Find where access comes from
 
 Open **Users → Person → Access** to compare panel, cluster or namespace, and server access. A workload role can have no inherited server roles, or several that apply to matching servers now and in the future. To remove an inherited permission, change the assignment that supplied it. Removing a direct membership can leave other grants in place.
 
 A primary panel administrator can open **Users → Server Role Library** to review **Game Template Roles** and **Blocks**. Compare the affected people and permissions before approving a template addition. Changes to a reviewed command or path can suspend access until a fresh review. A matching Block wins over direct, inherited and template grants. Check the effective result again after a change.
+
+If a preview reports partial coverage, check the cluster connection, namespace and installed template before relying on the totals. A confirmed missing namespace contributes zero servers to a cluster-wide review. A failed lookup leaves the count uncertain. Refresh the preview after fixing the connection or template. A replacement server with the same name has a different UID and needs its own review.
 
 ### Share a game action through a role
 
