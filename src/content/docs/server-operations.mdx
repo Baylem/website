@@ -113,14 +113,19 @@ In the v0.7 beta, the creator owns the new server. The panel checks source acces
 
 ### Quick actions (template-defined)
 
-Quick actions send a named command to the running game over RCON or standard input. Open a button to review the command's purpose and supply any required parameters.
+Quick actions send a command or sequence to the running game over RCON or standard input. Check the action's purpose and supply any required parameters.
 
-In the **v0.7 beta**, you need `server.view`, an `actions.run` grant for the exact reviewed command on the server's effective template, and permission for any additional effects. For example, a named Kick also needs `players.kick`, roster access and a fresh player check. [Blocks](../ownership-danger-zone/#per-server-access-in-the-v07-beta) still apply. Even a primary administrator cannot run an unreviewed or unclassified command.
+In the **v0.7 beta**, access depends on your permissions on that server.
 
-If a button is missing, check the [template mapping](../runtime-capabilities-actions/#actions-and-status), the running game pod and your access. Weather changes, plain `save-all` and multi-command restart sequences are unavailable as named actions. Use the lifecycle controls for restarts.
+- With **full console access** (`server.view`, `console.send` and `logs.live`), you can run all valid quick actions from a verified installed Module. This includes primary panel administrators. You need no separate `actions.run` grant or roster integration. Check the game's current player ID or connection number before acting.
+- For **narrower access**, a primary panel administrator must approve the exact action on the server's effective template. Grant `server.view`, the matching `actions.run` permission and permission for each required effect. A delegated Kick also needs `players.kick` and roster access. The panel checks a fresh roster for delegated kicks and bans and for moderation on the **Players** tab.
+
+Both paths check the server UID, action definition, parameters, transport, credentials and explicit [Blocks](../ownership-danger-zone/#per-server-access-in-the-v07-beta). If a button is missing, check the [template mapping](../runtime-capabilities-actions/#actions-and-status), running game pod and your access.
 
 <DocsCallout icon="info" title="Check the result">
-  A quick-action acknowledgement confirms dispatch. The panel limits game replies to a recognized save confirmation or an authorized anonymous player count. For Start, Stop, Restart and Wake, follow the server's phase and conditions until the operator finishes the change.
+  With full console access, RCON replies can include raw player identifiers or ban details. A PTY shortcut can show a short excerpt of live terminal output, including unrelated lines that arrived during the command. If no output arrives in time, the panel confirms only that it sent the command. Check the live **Console** for delayed output.
+
+  Delegated actions return only an acknowledgement, a recognized save confirmation or an authorized anonymous player count. For Start, Stop, Restart and Wake, follow the server's phase and conditions until the operator finishes the change.
 </DocsCallout>
 
 ## Ownership and safety

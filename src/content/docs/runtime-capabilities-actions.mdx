@@ -71,7 +71,7 @@ Use strict templates and defensive parsers for user actions, live status, player
     {
       icon: "check",
       label: "Declare parameters, validation, labels, icons, and capability gates.",
-      text: "Give each spec.capabilities.actions entry a unique id, a displayName and a command. Declare the parameters it accepts. Use confirm and danger to signal risk. The panel checks authorization independently.",
+      text: "Give each spec.capabilities.actions entry a unique id and a displayName. Use command for a single command or commands for a sequence. Declare the parameters it accepts. Use confirm and danger to signal risk. The panel checks authorization independently.",
     },
     {
       icon: "check",
@@ -104,13 +104,17 @@ spec:
         selector: {actionId: save-world}
 ```
 
-Run `gp-module validate`, then check the permission preview for the resolved transport, classification and required effects. The panel recognizes the exact command above. Plain `save-all`, weather or difficulty changes and `commands` sequences remain unavailable as named actions. A template can pass structural validation while a particular command remains unsupported.
+Full console users (`server.view`, `console.send` and `logs.live`) can run all valid quick actions from a verified installed Module without separate command approval. Explicit Blocks still apply.
 
-A primary panel administrator reviews the proposed mapping. After approval, grant that specific permission and `server.view` on the intended server. The API checks the effective template, action ID and reviewed definition each time. A change to the command, parameters, transport or effects can suspend access pending review. A named moderation command also needs its corresponding player permissions. See [per-server access](../ownership-danger-zone/#per-server-access-in-the-v07-beta).
+For narrower delegation, run `gp-module validate`, then check the permission preview for the resolved transport, classification and required effects. The panel recognizes the exact command above. A template can pass structural validation while an action remains unavailable for delegation.
+
+After a primary panel administrator approves the mapping, grant `server.view`, the exact `actions.run` permission and the required effects on the intended server. The API checks the effective template, action ID and reviewed definition each time. Changes to the command, parameters, transport or effects can suspend delegated access pending review. See [per-server access](../ownership-danger-zone/#per-server-access-in-the-v07-beta).
 
 Choose `transport: rcon` or `transport: stdin`. The default is RCON when the template declares a protocol other than `none`, otherwise stdin. Stdin requires a PTY console. Both transports validate inputs. The RCON agent also verifies the implementation loaded in the game pod.
 
-[Quick actions](../server-operations/#quick-actions-template-defined) normally return an acknowledgement. The API can return `Saved the game` for the recognized Minecraft Java flush reply. Vintage Story's argument-free `server-stats` action uses `stats` over Source RCON and also requires `players.count`. Only the anonymous count is returned.
+For delegated [quick actions](../server-operations/#quick-actions-template-defined), the API normally returns an acknowledgement. It can return `Saved the game` for the recognized Minecraft Java flush reply. Delegating Vintage Story's argument-free `server-stats` action (`stats` over Source RCON) also requires `players.count` and returns only the anonymous count.
+
+Full console users can receive raw RCON replies, including player identifiers and ban details. A PTY shortcut can show a bounded excerpt of live terminal output, including unrelated lines that arrived during the command. Otherwise it confirms only that the command was sent. Delayed output remains on the live **Console**.
 
 ### Pre-fill parameters from status (v0.3.0)
 
