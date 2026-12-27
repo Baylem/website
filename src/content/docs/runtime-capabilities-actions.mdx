@@ -96,7 +96,11 @@ For example, ARK Survival Evolved's **Save World** button runs `SaveWorld`.
 2. Select it on a custom role or for a server member with `server.view` and the required permissions. Publishing it alone grants no access.
 3. Reapprove a changed definition before using a suspended grant again. Rolling back the module does not restore that grant.
 
-The suggested permission uses `actions.run` with `actionId: save-world`. Any explicit permissions for the same action take precedence. Manual templates need an explicit declaration. This Minecraft Java example pairs a single command with a selectable permission on a template with working RCON.
+The suggested permission uses `actions.run` with `actionId: save-world`. An explicit declaration for the same action replaces the suggestion on that template revision.
+
+**Upgrading an existing grant.** CS2 1.3.0 declares `pause` and `resume`. Earlier selections of `quick:pause-match` and `quick:unpause-match` do not carry over. Review the new permissions in **Game Template Roles**. Update the custom roles or memberships that need them, then check each person's [effective access](../ownership-danger-zone/#find-where-access-comes-from).
+
+Manual templates need an explicit declaration. This Minecraft Java example pairs a single command with a selectable permission on a template with working RCON.
 
 ```yaml
 spec:
