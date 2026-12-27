@@ -75,6 +75,8 @@ The gateway also requires an exact `gateway.peerURI` URI SAN in the central clie
 
 For [game status readouts](../runtime-capabilities-actions/#status-readouts-in-the-v07-beta) in the **v0.7 beta**, upgrade the gateway and the agents in existing game Pods. The gateway forwards requests to the agent's `GET /v1/targets/{uid}/scoped/status/v1` route. The API requires a matching server UID and metric definition. If the route is missing or either check fails, the readout stays unavailable. The API never retries on the agent's unfiltered `/status` route.
 
+The same upgrade applies to live-only logs, RCON actions, player checks, files and content. Verify the [scoped agent routes](../component-communication/#agent-routes-in-the-v07-beta) on each cluster, including pods that were running when the gateway changed. A full console shortcut can return the game's live reply. A delegated action uses the [narrower output rules](../runtime-capabilities-actions/#propose-a-named-action-in-the-v07-beta).
+
 ## Deploy the gateway with Helm
 
 Adapt the [example values](https://github.com/GameplanePanel/Gameplane/blob/master/charts/gameplane/examples/gateway-values.yaml) for a fresh remote installation:
@@ -203,7 +205,7 @@ To let a dashboard user see a remote cluster's inventory, create a role containi
 
 The gateway Service is **ClusterIP on TCP 8443**. Provide private routing or a private TLS-passthrough relay to reach it; the chart creates no public ingress, NodePort or LoadBalancer. TLS must reach the gateway unchanged, because the gateway verifies the central client's certificate itself.
 
-The chart always installs a gateway NetworkPolicy. In the **v0.7 beta**, check these flows against the [chart's namespace and pod selectors](https://github.com/GameplanePanel/Gameplane/blob/07fe440c572470aa0b308ade44fbee52dc8746e4/docs/gateway-install.md#private-networking).
+The chart always installs a gateway NetworkPolicy. In the **v0.7 beta**, check these flows against the [chart's namespace and pod selectors](https://github.com/GameplanePanel/Gameplane/blob/3baf8c0ab0359dc635227583cd87623fbdcb67f9/docs/gateway-install.md#private-networking).
 
 - Incoming TCP 8443 from the configured `peerCIDRs` or `peerSelectors`.
 - DNS on TCP and UDP 53 to the configured DNS pods, or to exact `dnsCIDRs` for NodeLocal DNS.
