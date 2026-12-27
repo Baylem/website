@@ -88,7 +88,15 @@ Use strict templates and defensive parsers for user actions, live status, player
 
 ### Propose a named action in the v0.7 beta
 
-This Minecraft Java example pairs a single command with a selectable permission. Add the fragment to a template with working RCON.
+For a verified Module installation, the **GameTemplate proposals** page lists eligible quick actions separately from the module's declarations. Approving the declarations does not publish these suggestions. No template edit or module release is needed.
+
+For example, ARK Survival Evolved's **Save World** button runs `SaveWorld`.
+
+1. Check the command and parameters in the installed template. As a primary panel administrator, review the action ID, transport and required effects for `quick:save-world` in **GameTemplate proposals**. Publish that permission individually.
+2. Select it on a custom role or for a server member with `server.view` and the required permissions. Publishing it alone grants no access.
+3. Reapprove a changed definition before using a suspended grant again. Rolling back the module does not restore that grant.
+
+The suggested permission uses `actions.run` with `actionId: save-world`. Any explicit permissions for the same action take precedence. Manual templates need an explicit declaration. This Minecraft Java example pairs a single command with a selectable permission on a template with working RCON.
 
 ```yaml
 spec:
@@ -106,9 +114,9 @@ spec:
 
 Full console users (`server.view`, `console.send` and `logs.live`) can run all valid quick actions from a verified installed Module without separate command approval. Explicit Blocks still apply.
 
-For narrower delegation, run `gp-module validate`, then check the permission preview for the resolved transport, classification and required effects. The panel recognizes the exact command above. A template can pass structural validation while an action remains unavailable for delegation.
+For narrower delegation, run `gp-module validate`, then check the permission preview for the resolved transport, classification and required effects. The panel recognizes the exact command above. Only actions that pass the command and parameter checks qualify for individual review. Commands requiring full console access, native lists and moderation without a verified target mapping stay console-only.
 
-After a primary panel administrator approves the mapping, grant `server.view`, the exact `actions.run` permission and the required effects on the intended server. The API checks the effective template, action ID and reviewed definition each time. Changes to the command, parameters, transport or effects can suspend delegated access pending review. See [per-server access](../ownership-danger-zone/#per-server-access-in-the-v07-beta).
+The API checks the effective template, action ID and reviewed definition each time. Delegated moderation still needs a verified target and the matching player permissions. See [per-server access](../ownership-danger-zone/#per-server-access-in-the-v07-beta).
 
 Choose `transport: rcon` or `transport: stdin`. The default is RCON when the template declares a protocol other than `none`, otherwise stdin. Stdin requires a PTY console. Both transports validate inputs. The RCON agent also verifies the implementation loaded in the game pod.
 

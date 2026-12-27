@@ -118,7 +118,7 @@ Quick actions send a command or sequence to the running game over RCON or standa
 In the **v0.7 beta**, access depends on your permissions on that server.
 
 - With **full console access** (`server.view`, `console.send` and `logs.live`), you can run all valid quick actions from a verified installed Module. This includes primary panel administrators. You need no separate `actions.run` grant or roster integration. Check the game's current player ID or connection number before acting.
-- For **narrower access**, a primary panel administrator must approve the exact action on the server's effective template. Grant `server.view`, the matching `actions.run` permission and permission for each required effect. A delegated Kick also needs `players.kick` and roster access. The panel checks a fresh roster for delegated kicks and bans and for moderation on the **Players** tab.
+- For **narrower access**, a primary panel administrator can approve the module's declarations or [publish an eligible action individually](../runtime-capabilities-actions/#propose-a-named-action-in-the-v07-beta). Assign the exact `actions.run` permission to a custom role or server member with `server.view` and the required views and effects. A delegated Kick also needs `players.kick` and roster access. The panel checks a fresh roster for delegated kicks and bans and for moderation on the **Players** tab.
 
 Both paths check the server UID, action definition, parameters, transport, credentials and explicit [Blocks](../ownership-danger-zone/#per-server-access-in-the-v07-beta). If a button is missing, check the [template mapping](../runtime-capabilities-actions/#actions-and-status), running game pod and your access.
 
