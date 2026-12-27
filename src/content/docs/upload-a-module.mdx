@@ -95,7 +95,7 @@ Test the exact version and digest on the isolated cluster before publishing to p
 After installing the Module, verify each capability that the module advertises:
 
 - **Console connect:** Can you open a console session and send commands?
-- **Port mappings:** Are declared ports accessible from the network?
+- **Port mappings** — Check the installed GameTemplate for at least one game port with `advertise: true`. Without one, Kubernetes can reject the Service before the game pod starts. Confirm players can reach the game and private ports such as RCON stay off the Service.
 - **Environment variables:** Do env vars inject correctly into the game process?
 - **Storage:** Are volume mounts readable and writable?
 - **Lifecycle probes:** Do startup, liveness, and readiness probes respond correctly?
