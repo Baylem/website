@@ -43,7 +43,13 @@ Only a primary panel administrator can change the shared definitions. Editing a 
 
 Open **Users → Person → Access** to compare panel, cluster or namespace, and server access. A workload role can have no inherited server roles, or several that apply to matching servers now and in the future. To remove an inherited permission, change the assignment that supplied it. Removing a direct membership can leave other grants in place.
 
-A primary administrator can review **Game template roles** and **Blocks** in Users. Compare the affected people and permissions before approving a template addition. Changes to a reviewed command or path can suspend access until a fresh review. A matching Block wins over direct, inherited and template grants. Check the effective result again after a change.
+A primary panel administrator can open **Users → Server Role Library** to review **Game Template Roles** and **Blocks**. Compare the affected people and permissions before approving a template addition. Changes to a reviewed command or path can suspend access until a fresh review. A matching Block wins over direct, inherited and template grants. Check the effective result again after a change.
+
+### Share a game action through a role
+
+To pass on a [named quick action](../server-operations/#quick-actions-template-defined), you need the reviewed action and each of its prerequisites. For example, a delegate sharing Factorio's **Kick player** needs that exact selection, `server.view`, `players.kick` and `players.roster`. A Block on the roster prevents the handoff. A metric that reports the number of players also requires `players.count`. Assign the recipient's prerequisites separately.
+
+For one server, the panel checks its current template. A cluster or namespace role can also cover future servers. If the panel cannot verify the prerequisites from an older beta approval, ask a primary panel administrator to open **Users → Server Role Library → Game Template Roles**, choose the permission and select **Reapprove permission**. Review the affected people before confirming. Then retry the role preview.
 
 ### Transfer or remove a server
 
